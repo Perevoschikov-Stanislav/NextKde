@@ -16,12 +16,12 @@
 //
 //   row 1-2  the whole panel at 1:1, both maximize states, light and dark --
 //            what the panel actually looks like on screen, at its actual size
-//   row 3-4  the green light alone, at every button size the configuration
+//   row 3-4  the maximize button alone, at every button size the configuration
 //            accepts, magnified to a common on-screen size so the two marks can
 //            be compared shape for shape rather than by area
 //
 // The magnification is what makes this worth running: at the shipped 14 px the
-// green light is 14 px across and the mark inside it is 8 or 13 px, which is
+// maximize button is 14 px across and its mark is about half that, which is
 // not a thing anyone can judge from a screenshot.
 
 #include "../windowbuttons/buttonglyph.h"
@@ -45,7 +45,7 @@ namespace
 constexpr int Supersample = 4;
 
 // The panel as the effect draws it: an opaque rounded chip, with the three
-// lights on it. The hover ring and the adjust ring are deliberately absent --
+// lights on it. The hover backdrop and the adjust ring are deliberately absent --
 // they are affordances of a panel that has a pointer on it, and this one does
 // not.
 QImage buildPanel(const PanelGeometry &geometry, bool maximized, bool dark)
@@ -72,8 +72,8 @@ QImage buildPanel(const PanelGeometry &geometry, bool maximized, bool dark)
         // show a panel whose order is being reconsidered, and a preview that
         // reads the order out of the thing it is previewing cannot do that.
         constexpr Type Order[TypeCount] = {Maximize, Minimize, Close};
-        drawLight(painter, dotRect(panel, geometry, i), Order[i], true,
-                  maximized);
+        drawLight(painter, dotRect(panel, geometry, i), Order[i], true, dark,
+                  false, maximized);
     }
 
     painter.end();
@@ -130,11 +130,11 @@ int main(int argc, char **argv)
         y += defaultPanel.height() + 12;
     }
 
-    // --- the green light across the range of button sizes -----------------
+    // --- the maximize button across the range of button sizes -------------
     y += 24.0;
     p.setPen(QColor(210, 215, 225));
     p.drawText(QPointF(20, y - 8),
-               QStringLiteral("the green light, magnified — top: maximized="
+               QStringLiteral("the maximize button, magnified — top: maximized="
                               "false   bottom: maximized=true"));
     y += 4.0;
 

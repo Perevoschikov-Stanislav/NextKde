@@ -130,6 +130,12 @@ if(KOS_BRIDGE_BUILD_TESTS)
     target_link_libraries(titlebar_tint_test PRIVATE Qt6::Gui)
     add_test(NAME titlebar_tint_test COMMAND titlebar_tint_test)
 
+    add_executable(buttonglyph_test tests/buttonglyph_test.cpp
+        windowbuttons/buttonglyph.cpp)
+    target_include_directories(buttonglyph_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(buttonglyph_test PRIVATE Qt6::Gui)
+    add_test(NAME buttonglyph_test COMMAND buttonglyph_test)
+
     add_executable(titlebar_readback_test tests/titlebar_readback_test.cpp
         windowbuttons/titlebarreadback.cpp)
     target_include_directories(titlebar_readback_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

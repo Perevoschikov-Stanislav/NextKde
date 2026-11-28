@@ -15,7 +15,7 @@
 namespace KOS
 {
 
-// Controls the colour of the rounded panel drawn behind the traffic lights.
+// Controls the colour of the rounded panel drawn behind the window buttons.
 enum class PanelBackground {
     Auto,  // follow the window's own title bar pixels
     Dark,
@@ -34,7 +34,7 @@ enum class DecoratedWindows {
     Never,
 };
 
-// Controls whether traffic light glyphs (x, -, +) are always visible or only on hover.
+// Controls whether the window button marks are always visible or only on hover.
 enum class GlyphMode {
     Always, // always visible (default)
     Hover,  // macOS style: hide glyphs unless hovering over button cluster

@@ -426,7 +426,7 @@ void ButtonRenderer::paint(const KWin::RenderTarget &renderTarget,
     // nothing else -- not about which pixels this frame happens to repaint. It
     // is set here on every frame that gets this far, and the menu's rectangle is
     // the one the input filter hit-tests, so a frame that repaints the panel and
-    // not the menu (the hover ring going out under the light, say) must leave it
+    // not the menu (the hover backdrop going out under a button, say) must leave it
     // exactly where it is. Making it depend on the frame's damage instead is how
     // a menu ends up on screen taking no clicks: damaged once at the moment it
     // opened, then never again while its pixels sit there undisturbed.
@@ -475,16 +475,16 @@ void ButtonRenderer::paint(const KWin::RenderTarget &renderTarget,
     const KWin::Region clip = clippedToWindow(deviceRegion, viewport, logicalRect);
     if (!clip.isEmpty()) {
         const bool active = (KWin::effects->activeWindow() == window);
-        // The hover ring is not drawn while the window is being adjusted: the
-        // panel is being positioned, and a ring following the pointer across it
-        // says nothing about that.
+        // The hover backdrop is not drawn while the window is being adjusted: the
+        // panel is being positioned, and a backdrop following the pointer across
+        // it says nothing about that.
         const bool adjusting = m_adjusting.contains(window);
         const Action hovered =
             (!adjusting && m_hoverWindow == window) ? m_hovered : Action::None;
         const bool lightsHovered =
             (!adjusting && m_hoverWindow == window && (m_hovered != Action::None || m_nearLights));
         const bool showGlyphs = (config.glyphMode == GlyphMode::Always) || lightsHovered;
-        // What the green dot's glyph is drawn from. `performAction` toggles on
+        // What the maximize button's mark is drawn from. `performAction` toggles on
         // exactly this test, so the mark and the click agree by construction
         // rather than by two conditions that happen to match today.
         const KWin::Window *w = window->window();
@@ -822,7 +822,7 @@ void ButtonRenderer::setAdjusting(KWin::EffectWindow *window, bool adjusting)
     const QRectF rect = currentRect(window);
     if (adjusting) {
         m_adjusting.insert(window);
-        // The hover ring goes away with the adjust ring.
+        // The hover backdrop goes away with the adjust ring.
         if (m_hoverWindow == window) {
             m_hovered = Action::None;
             m_insidePanel = false;
@@ -881,7 +881,7 @@ KWin::GLTexture *ButtonRenderer::panelTexture(const QSizeF &panelSize, qreal sca
 {
     // The device size and scale are part of the key so each output scale gets
     // pixel-perfect rasterisation. The maximized flag is part of it for the same
-    // reason: it is the same panel with the restore glyph on its green dot.
+    // reason: it is the same panel with the restore mark on its maximize button.
     const QSize deviceSize(std::max(1, qRound(panelSize.width() * scale)),
                            std::max(1, qRound(panelSize.height() * scale)));
     const QString key = QStringLiteral("%1x%2@%3_%4_%5_%6_%7_%8_%9_%10_%11_%12_%13")
@@ -1163,12 +1163,8 @@ QImage ButtonRenderer::buildPanel(const QSizeF &panelSize, qreal scale, bool act
         const Type type = typeAt(i);
         const QRectF disc = dotRect(panelSize, geometry, i);
 
-        // Hover: a delicate, smooth focus halo around the hovered dot.
-        if (actionFor(type) == hovered) {
-            drawHoverRing(painter, disc, type, dark);
-        }
-
-        drawLight(painter, disc, type, active, maximized, showGlyphs);
+        drawLight(painter, disc, type, active, dark, actionFor(type) == hovered,
+                  maximized, showGlyphs);
     }
 
     painter.end();

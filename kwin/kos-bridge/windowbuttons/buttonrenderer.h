@@ -43,7 +43,7 @@ struct PaintTransform {
     qreal opacity = 1.0;
 };
 
-// Draws an iPadOS-style rounded panel behind three traffic-light buttons,
+// Draws an iPadOS-style rounded panel behind three window buttons,
 // covering the window controls that a client-side decorated application drew
 // for itself. The panel is opaque so it covers them rather than floating
 // transparently above them.
@@ -155,7 +155,7 @@ public:
     PanelGeometry pendingGeometry(KWin::EffectWindow *) const;
 
     // Whether the window is the one being adjusted, which draws the panel with
-    // the adjust ring and suppresses the hover ring.
+    // the adjust ring and suppresses the hover backdrop.
     void setAdjusting(KWin::EffectWindow *, bool adjusting);
     bool adjusting(KWin::EffectWindow *) const;
 
@@ -281,7 +281,7 @@ private:
         // by the intercept margin, never beyond the window's own edge.
         QRectF panelRect;
         QRectF interceptRect;
-        // Bounding rectangle of the traffic light buttons cluster for hover feedback.
+        // Bounding rectangle of the window buttons cluster for hover feedback.
         QRectF clusterRect;
         // The three lights, by position rather than by action: which action a
         // position means is typeAt()'s business, and asking it here is what
