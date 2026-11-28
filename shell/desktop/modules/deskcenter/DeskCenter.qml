@@ -9,8 +9,7 @@ Scope {
     id: root
 
     // Desktop files and context menus exist independently on every usable
-    // output. DeskCenterWindow itself keeps widgets restricted to the elected
-    // primary screen.
+    // output. DeskCenterWindow itself keeps widgets restricted to one screen.
     Variants {
         model: ScreenLifecycle.usableScreens
 

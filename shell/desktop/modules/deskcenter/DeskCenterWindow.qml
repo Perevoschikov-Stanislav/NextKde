@@ -42,6 +42,9 @@ PanelWindow {
     implicitWidth: screen?.width ?? 1920
     implicitHeight: screen?.height ?? 1080
 
+    readonly property string widgetScreenName: ScreenLifecycle.usableScreens.some(s => s && s.name === "HDMI-A-1")
+        ? "HDMI-A-1" : (ScreenLifecycle.activeScreen?.name ?? "")
+
     // Coordinates shared with the separate Top-layer foreground surface.
     Item {
         id: desktopCoordinates
@@ -554,7 +557,7 @@ PanelWindow {
     Repeater {
         id: widgetRepeater
         objectName: "desktop-widget-repeater"
-        model: root.screen?.name === ScreenLifecycle.activeScreen?.name ? root.widgetDefinitions : []
+        model: root.screen?.name === root.widgetScreenName ? root.widgetDefinitions : []
 
         delegate: DeskWidgetCard {
             id: card
@@ -2515,7 +2518,7 @@ PanelWindow {
         // Files and their labels always stay above wallpaper subjects, even
         // while a widget or file is being rearranged near the shared boundary.
         z: 3
-        x: root.leftInset + (root.screen?.name === ScreenLifecycle.activeScreen?.name && root.placements.length > 0 ? 4 * (root.cellSize + root.gap) : 0)
+        x: root.leftInset + (root.screen?.name === root.widgetScreenName && root.placements.length > 0 ? 4 * (root.cellSize + root.gap) : 0)
         y: root.topInset
         width: root.width - x - root.rightInset
         height: root.height - y - root.bottomInset
