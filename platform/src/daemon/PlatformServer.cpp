@@ -70,6 +70,7 @@ PlatformServer::PlatformServer(QObject *parent)
     : QObject(parent), m_socketPath(runtimeSocketPath())
 {
     qDBusRegisterMetaType<NmSettings>();
+    registerKeyboardMetaTypes();
     // KDED starts the AppMenu registrar only while a menu view exists. Plasma's
     // applet normally owns this queueable marker service; own it here so the
     // Bar can receive menus without running a separate Plasma panel applet.
@@ -219,6 +220,7 @@ void PlatformServer::clientDisconnected()
         return;
     delete m_keepAwakeLeases.take(socket);
     m_windowSubscribers.remove(socket);
+    m_keyboardSubscribers.remove(socket);
     m_buffers.remove(socket);
     for (auto it = m_inFlightReplies.begin(); it != m_inFlightReplies.end(); ++it) {
         auto &pending = it.value();
@@ -526,6 +528,7 @@ void PlatformServer::handleRequest(QLocalSocket *socket, const QJsonObject &requ
 #endif
                 QStringLiteral("session.visibility"),
                 QStringLiteral("keepawake"),
+                QStringLiteral("keyboard.layout"),
             }},
         });
         return;
@@ -651,7 +654,8 @@ void PlatformServer::handleRequest(QLocalSocket *socket, const QJsonObject &requ
         || handleDesktopOperation(socket, request)
         || handleTrayOperation(socket, request)
         || handleStateOperation(socket, request)
-        || handleWallpaperOperation(socket, request))
+        || handleWallpaperOperation(socket, request)
+        || handleKeyboardOperation(socket, request))
         return;
     respond(socket, request, false, {}, QStringLiteral("unknown-operation"),
             QStringLiteral("未知的平台操作"), false);

@@ -49,4 +49,6 @@ StatusCollectionDropArea 1.0 StatusCollectionDropArea.qml
 BatteryPanel 1.0 BatteryPanel.qml
 NetworkTrafficPanel 1.0 NetworkTrafficPanel.qml
 singleton PowerProfileService 1.0 PowerProfileService.qml
+singleton KeyboardLayoutService 1.0 KeyboardLayoutService.qml
 StatusPanelGlyph 1.0 StatusPanelGlyph.qml
+KeyboardLayoutIndicator 1.0 KeyboardLayoutIndicator.qml

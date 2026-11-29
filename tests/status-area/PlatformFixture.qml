@@ -32,6 +32,9 @@ QtObject {
         case "network.traffic": result={rxBytes:0,txBytes:0}; break
         case "nightlight.get": result={available:true,enabled:false}; break
         case "keepawake.get": result={available:true,enabled:false}; break
+        case "keyboard.layout.subscribe": result={subscribed:true}; break
+        case "keyboard.layout.get": result={available:false,activeIndex:-1,layouts:[]}; break
+        case "keyboard.layout.next": result={accepted:true}; break
         case "kwin.subscribe": case "kwin.command": result={}; break
         }
         if (callback) Qt.callLater(function() { callback({ok:true,result:result}) })

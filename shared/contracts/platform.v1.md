@@ -204,3 +204,9 @@ reported through the common response envelope.
 - `power.profile.set` (write): accepts `{profile: "power-saver" | "balanced" | "performance"}`. System authorization is retained; success is followed by a readback before confirming the selected profile.
 
 The optional `ss` and `powerprofilesctl` helpers must be installed for these operations. Missing helpers report unavailable states. The independent Power settings page also uses `powerprofilesctl` and observes system D-Bus profile changes; it is available without a battery or running shell.
+
+### Keyboard layout operations
+
+- `keyboard.layout.get` (read): queries `org.kde.keyboard` (`/Layouts`, `org.kde.KeyboardLayouts`) on the session bus and returns `{available: bool, activeIndex: int, layouts: [{shortName, displayName, longName}]}`. When the D-Bus service is unavailable, returns `{available: false, activeIndex: -1, layouts: []}`.
+- `keyboard.layout.subscribe` (subscribe): subscribes the socket to `keyboard.layout.changed` events (emitted on `layoutChanged`, `layoutListChanged`, and `org.kde.keyboard` owner changes) and immediately replays the current state.
+- `keyboard.layout.next` (write): calls `org.kde.KeyboardLayouts.switchToNextLayout()` on `org.kde.keyboard /Layouts` and returns `{accepted: true}` or `keyboard-layout-unavailable` (`retryable: true`) on D-Bus failure.

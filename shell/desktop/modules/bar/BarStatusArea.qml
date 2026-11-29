@@ -24,9 +24,12 @@ Item {
     // DockContainer uses this stable, single-row maximum for its width solver.
     // The visible tray may then fold to two rows without feeding a discrete
     // row-count change back into the Dock height calculation.
+    readonly property int _visibleSlotCount: 2
+        + (cpuSlot.width > 0 ? 1 : 0)
+        + (keyboardSlot.width > 0 ? 1 : 0)
     readonly property real layoutMaximumWidth: collectionSlot.width + cpuSlot.width
-        + systemTray.singleRowImplicitWidth
-        + statusArea.spacing * (cpuSlot.width > 0 ? 2 : 1)
+        + keyboardSlot.width + systemTray.singleRowImplicitWidth
+        + statusArea.spacing * Math.max(0, _visibleSlotCount - 1)
 
     // The shell-owned cells, paired with the component that renders each one.
     // One table feeds both the rendered components and their reorder keys, so a
@@ -297,6 +300,22 @@ Item {
                 id: cpuTemperature
                 anchors.centerIn: parent
                 dockHosted: root.dockHosted
+            }
+        }
+        Item {
+            id: keyboardSlot
+            objectName: "status-keyboard-slot"
+            visible: keyboardIndicator.visible
+            width: visible ? keyboardIndicator.implicitWidth : 0
+            height: root.height
+            KeyboardLayoutIndicator {
+                id: keyboardIndicator
+                objectName: "keyboard-layout-indicator"
+                anchors.centerIn: parent
+                dockHosted: root.dockHosted
+                dockEdge: root.dockEdge
+                verticalDock: root.verticalDock
+                sharedPanelOpen: root.anyPanelOpen
             }
         }
         Item {

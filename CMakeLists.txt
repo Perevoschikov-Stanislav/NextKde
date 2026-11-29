@@ -181,6 +181,11 @@ if(BUILD_TESTING)
                 ${CMAKE_CURRENT_SOURCE_DIR}/shell/desktop/modules/bar/test_network_traffic_width.mjs
         )
         set_tests_properties(kos-shell.network-traffic-width PROPERTIES TIMEOUT 10 LABELS logic)
+        add_test(NAME kos-shell.keyboard-layout
+            COMMAND ${KOS_NODE_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/shell/desktop/modules/bar/test_keyboard_layout.mjs
+        )
+        set_tests_properties(kos-shell.keyboard-layout PROPERTIES TIMEOUT 10 LABELS logic)
         add_test(NAME kos-shell.visibility-policy
             COMMAND ${KOS_NODE_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/shell/desktop/modules/common/test_visibility_policy.mjs
@@ -382,6 +387,12 @@ if(BUILD_TESTING)
                     ${KOS_QUICKSHELL_EXECUTABLE}
             )
             set_tests_properties(kos-shell.bar-mac-style PROPERTIES TIMEOUT 15)
+            add_test(NAME kos-shell.keyboard-layout-runtime
+                COMMAND ${KOS_NODE_EXECUTABLE}
+                    ${CMAKE_CURRENT_SOURCE_DIR}/tests/status-area/test_keyboard_layout_runtime.mjs
+                    ${KOS_QUICKSHELL_EXECUTABLE}
+            )
+            set_tests_properties(kos-shell.keyboard-layout-runtime PROPERTIES TIMEOUT 20)
             # Drives the shipping DockIcon's magnificationPointer by hand to
             # check where the Dock decides an icon is hovered. The hover test
             # must not read geometry that the hover lift itself moves, which is
@@ -632,6 +643,7 @@ if(BUILD_TESTING)
         set_tests_properties(kos-shell.static-work-runtime kos-shell.squircle-mask
             kos-shell.liquid-glass-panel kos-shell.glass-ink
             kos-shell.bar-mac-style
+            kos-shell.keyboard-layout-runtime
             kos-shell.traditional-color-runtime
             kos-shell.dock-hover-hit kos-shell.dock-magnification-runtime
             PROPERTIES LABELS ui)

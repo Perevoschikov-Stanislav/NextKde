@@ -22,6 +22,8 @@
 #include <functional>
 #include <optional>
 
+class QDBusServiceWatcher;
+
 namespace KosPlatform {
 
 class KeepAwakeLease;
@@ -56,6 +58,10 @@ private slots:
                                      const QStringList &invalidated);
     void nightLightPropertiesChanged(const QString &interface, const QVariantMap &changed,
                                      const QStringList &invalidated);
+    void keyboardLayoutChanged(uint index);
+    void keyboardLayoutListChanged();
+    void keyboardServiceOwnerChanged(const QString &service, const QString &oldOwner,
+                                     const QString &newOwner);
 
 private:
     void handleRequest(QLocalSocket *socket, const QJsonObject &request);
@@ -138,6 +144,9 @@ private:
     // per reconnect for the process lifetime.
     void pruneStaleDbusWatches();
     void watchNightLight();
+    void registerKeyboardMetaTypes();
+    void watchKeyboardLayouts();
+    void broadcastKeyboardState(const QJsonObject &state);
     void startAudioEventWatcher(const QString &pactl);
 
     bool handleClipboard(QLocalSocket *socket, const QJsonObject &request);
@@ -161,6 +170,7 @@ private:
     bool handleTrayOperation(QLocalSocket *socket, const QJsonObject &request);
     bool handleStateOperation(QLocalSocket *socket, const QJsonObject &request);
     bool handleWallpaperOperation(QLocalSocket *socket, const QJsonObject &request);
+    bool handleKeyboardOperation(QLocalSocket *socket, const QJsonObject &request);
     void startClipboardHistoryWatcher(QProcess *&watcher,
                                       const QStringList &arguments);
     void runClipboardDecode(QLocalSocket *socket, const QJsonObject &request,
@@ -187,12 +197,14 @@ private:
     QString m_socketPath;
     QHash<QLocalSocket *, QByteArray> m_buffers;
     QSet<QLocalSocket *> m_windowSubscribers;
+    QSet<QLocalSocket *> m_keyboardSubscribers;
     QHash<QLocalSocket *, KeepAwakeLease *> m_keepAwakeLeases;
     // A Shell can reconnect after Quickshell reloads while KWin has no new
     // window event to broadcast. Retain the authoritative last snapshot so a
     // new subscriber never has to wait for unrelated window activity.
     QJsonObject m_latestWindowSnapshot;
     QJsonObject m_latestDesktopSnapshot;
+    QJsonObject m_latestKeyboardState;
     QProcess *m_textHistoryWatcher = nullptr;
     QProcess *m_imageHistoryWatcher = nullptr;
     // Used together with KWin's persistent Active setting: the setting keeps
@@ -220,6 +232,8 @@ private:
     QHash<QString, qint64> m_brightnessWatched;
     bool m_bluezManagerWatched = false;
     bool m_nightLightWatched = false;
+    bool m_keyboardLayoutsWatched = false;
+    QDBusServiceWatcher *m_keyboardServiceWatcher = nullptr;
     QProcess *m_audioEventWatcher = nullptr;
     // file.copy/transfer work runs here so large copies cannot stall the socket
     // event loop. Declared last so it is destroyed first: ~QThreadPool waits

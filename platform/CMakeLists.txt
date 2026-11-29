@@ -40,6 +40,7 @@ set(kos_platform_sources
     src/daemon/PlatformServerDesktop.cpp
     src/daemon/PlatformServerDisplay.cpp
     src/daemon/PlatformServerFiles.cpp
+    src/daemon/PlatformServerKeyboard.cpp
     src/daemon/PlatformServerPower.cpp
     src/daemon/PlatformServerNetwork.cpp
     src/daemon/PlatformServerState.cpp
@@ -160,6 +161,13 @@ if(BUILD_TESTING)
             COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:kos-keep-awake-test>
                 $<TARGET_FILE:kos-platform>)
         set_tests_properties(kos-platform.keep-awake PROPERTIES LABELS platform TIMEOUT 60)
+
+        qt_add_executable(kos-keyboard-layout-test tests/test_keyboard_layout.cpp)
+        target_link_libraries(kos-keyboard-layout-test PRIVATE Qt6::Core Qt6::DBus Qt6::Network)
+        add_test(NAME kos-platform.keyboard-layout
+            COMMAND ${DBUS_RUN_SESSION_EXECUTABLE} -- $<TARGET_FILE:kos-keyboard-layout-test>
+                $<TARGET_FILE:kos-platform>)
+        set_tests_properties(kos-platform.keyboard-layout PROPERTIES LABELS platform TIMEOUT 60)
 
         # The KWin conflict repair talks to kglobalaccel over the session bus,
         # so the test runs on a private bus under dbus-run-session with a fake

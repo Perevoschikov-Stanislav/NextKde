@@ -39,6 +39,13 @@ def test_platform_contract_mentions_socket_and_errors() -> None:
     assert "kwin.layout.update" in text
     for field in ("outputName", "outputRect", "barReservedHeight", "dockRect"):
         assert field in text
+    for op in (
+        "keyboard.layout.get",
+        "keyboard.layout.subscribe",
+        "keyboard.layout.next",
+        "keyboard.layout.changed",
+    ):
+        assert op in text
 
 
 def test_literal_shell_operations_have_daemon_handlers() -> None:
