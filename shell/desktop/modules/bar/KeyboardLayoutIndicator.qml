@@ -20,7 +20,8 @@ Item {
 
     visible: KeyboardLayoutService.visible
     rotation: verticalDock ? -90 : 0
-    implicitWidth: visible ? Math.max(26, Math.ceil(label.implicitWidth) + 12) : 0
+    implicitWidth: KeyboardLayoutService.visible
+        ? Math.max(26, Math.ceil(label.implicitWidth) + 12) : 0
     implicitHeight: 24
     width: implicitWidth
     height: implicitHeight
@@ -89,7 +90,8 @@ Item {
 
     Loader {
         id: tooltipLoader
-        active: root.visible && (root.tooltipOpen || (item !== null && item.visible))
+        active: KeyboardLayoutService.visible
+            && (root.tooltipOpen || (item !== null && item.visible))
         sourceComponent: StatusTooltip {
             anchorItem: root
             shown: root.tooltipOpen

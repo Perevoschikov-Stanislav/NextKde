@@ -39,9 +39,18 @@ Item {
         return null
     }
 
-    KeyboardLayoutIndicator {
-        id: indicator
-        objectName: "keyboard-layout-indicator"
+    Item {
+        id: slot
+        objectName: "status-keyboard-slot"
+        visible: KeyboardLayoutService.visible
+        width: visible ? indicator.implicitWidth : 0
+        height: 24
+
+        KeyboardLayoutIndicator {
+            id: indicator
+            objectName: "keyboard-layout-indicator"
+            anchors.centerIn: parent
+        }
     }
 
     Timer {
@@ -67,6 +76,7 @@ Item {
             if (root.stage === 1) {
                 if (!KeyboardLayoutService.available || KeyboardLayoutService.badgeText !== "US")
                     return
+                root.assertTrue(slot.visible && slot.width >= 26, "slot should become visible with non-zero width")
                 root.assertTrue(indicator.visible, "indicator should be visible for 2 layouts")
                 root.assertTrue(indicator.implicitWidth >= 26, "indicator should reserve width for US badge")
                 root.assertTrue(label !== null && label.text === "US", "label should show US")

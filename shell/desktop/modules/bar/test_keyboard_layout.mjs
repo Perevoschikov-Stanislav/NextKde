@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { normalizeState } from "./KeyboardLayoutFormat.mjs";
 
@@ -54,4 +55,12 @@ test("falls back tooltipText to badgeText when longName is empty", () => {
     });
     assert.equal(state.badgeText, "DE");
     assert.equal(state.tooltipText, "DE");
+});
+
+test("BarStatusArea keyboardSlot binds visibility to service rather than child item", () => {
+    const barStatusArea = readFileSync(new URL("./BarStatusArea.qml", import.meta.url), "utf8");
+    const slotMatch = barStatusArea.match(/id:\s*keyboardSlot[\s\S]*?KeyboardLayoutIndicator/);
+    assert.ok(slotMatch, "keyboardSlot missing in BarStatusArea.qml");
+    assert.match(slotMatch[0], /visible:\s*KeyboardLayoutService\.visible/);
+    assert.doesNotMatch(slotMatch[0], /visible:\s*keyboardIndicator\.visible/);
 });

@@ -305,7 +305,7 @@ Item {
         Item {
             id: keyboardSlot
             objectName: "status-keyboard-slot"
-            visible: keyboardIndicator.visible
+            visible: KeyboardLayoutService.visible
             width: visible ? keyboardIndicator.implicitWidth : 0
             height: root.height
             KeyboardLayoutIndicator {
